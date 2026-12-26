@@ -27,7 +27,7 @@
                document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "dark" ? "#0B0D11" : "#ffffff");
 
-    // let the 3D field recolour itself
+    // let the debate in the hero recolour itself
     window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: theme } }));
   }
 

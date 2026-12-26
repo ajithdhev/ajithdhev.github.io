@@ -9,10 +9,10 @@ custom domain `ajithdhev.com`.
 - Hand-written semantic HTML + one CSS file (system fonts → instant paint).
 - `light` / `dark` / `system` theme switch, resolved pre-paint (no flash),
   persisted in `localStorage`.
-- 3D neural particle hero via [Three.js](https://threejs.org/) loaded from a
-  CDN import map. Fails silently and degrades to a fully usable static page;
-  honours `prefers-reduced-motion`; pauses when the tab is hidden; lighter on
-  mobile.
+- Hero replay of the [Agent General Assembly](https://agentgeneralassembly.com):
+  193 AI agents debating who gets the next 1 million AI chips. Plain canvas, no
+  libraries. Reads as text without JavaScript, honours
+  `prefers-reduced-motion`, and only runs while it is playing and on screen.
 
 ## Structure
 ```
@@ -22,8 +22,11 @@ CNAME                 custom domain (ajithdhev.com)
 favicon.svg           theme-adaptive monogram
 robots.txt sitemap.xml
 assets/css/styles.css
-assets/js/theme.js     theme switch
-assets/js/neural.js    3D particle field
+assets/js/theme.js        theme switch
+assets/js/debate.js       the debate in the hero
+assets/js/debate-data.js  the recorded session it replays
+assets/js/reveal.js       fades content in on scroll
+assets/js/sky.js          star map of the night sky over Ooty
 ```
 
 ## Local preview

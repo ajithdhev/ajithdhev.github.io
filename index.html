@@ -31,7 +31,6 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
 <!-- Anti-FOUC: resolve theme before first paint -->
 <script>
@@ -51,10 +50,6 @@
 </script>
 
 <link rel="stylesheet" href="/assets/css/styles.css" />
-
-<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js" } }
-</script>
 
 <!-- Structured data: machine-readable identity for Google rich results and
      AI / agentic crawlers. Only verifiable facts from this page. -->
@@ -218,9 +213,6 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- 3D neural particle field -->
-<canvas id="neural" aria-hidden="true"></canvas>
-
 <header class="topbar">
   <a class="wordmark" href="#main" aria-label="Ajithkumar Dhevarajan - home">AD<span>.</span></a>
 
@@ -241,18 +233,55 @@
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="name">
-    <p class="eyebrow reveal">AI Product Manager · Toronto, Canada</p>
-    <h1 id="name" class="reveal">Ajithkumar<br />Dhevarajan</h1>
-    <p class="lede reveal">
-      Product manager with <strong>10+ years</strong> in growth and workflow products.
-      Currently leading agentic AI for Reuters' newsroom platform
-      (<strong>2,500+ journalists, 75+ countries</strong>). Previously managed a
-      US$5M+ data portfolio at Royal Bank of Canada.
-    </p>
-    <div class="cta reveal">
-      <a class="btn primary" href="mailto:hello@ajithdhev.com">Get in touch</a>
-      <a class="btn" href="https://www.linkedin.com/in/ajithdhev/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <div class="intro">
+      <p class="eyebrow reveal">AI Product Manager · Toronto, Canada</p>
+      <h1 id="name" class="reveal">Ajithkumar<br />Dhevarajan</h1>
+      <p class="lede reveal">
+        Product manager with <strong>10+ years</strong> in growth and workflow products.
+        Currently leading agentic AI for Reuters' newsroom platform
+        (<strong>2,500+ journalists, 75+ countries</strong>). Previously managed a
+        US$5M+ data portfolio at Royal Bank of Canada.
+      </p>
+      <div class="cta reveal">
+        <a class="btn primary" href="mailto:hello@ajithdhev.com">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/ajithdhev/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
     </div>
+
+    <!-- Replay of the Agent General Assembly. The words here are the ending, so
+         the result still reads without JavaScript; debate.js plays the rest. -->
+    <section class="debate reveal" aria-labelledby="debate-h">
+      <div class="debate-top">
+        <h2 id="debate-h">193 AI agents debate who gets the next 1 million AI chips</h2>
+        <button class="debate-play" type="button" aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <div class="hall">
+        <canvas role="img" aria-label="A hall with one seat for each of 193 countries, showing who spoke, who they talked to and how they voted: 129 yes, 61 no, 3 abstained"></canvas>
+        <p class="hall-count"><b>129</b> <span>to 61</span></p>
+      </div>
+      <div class="debate-quote">
+        <p class="debate-who">The result</p>
+        <p class="debate-words">The plan won, and both chip suppliers, the US and China, agreed to it. It took the agents 1,578 messages.</p>
+      </div>
+      <div class="debate-controls">
+        <div class="debate-stages" role="group" aria-label="Stages of the debate">
+          <button type="button">Goals</button>
+          <button type="button">Talks</button>
+          <button type="button">Plans</button>
+          <button type="button">Debate</button>
+          <button type="button">Vote</button>
+          <button type="button">Result</button>
+        </div>
+        <input class="debate-slider" type="range" min="0" max="6" step="0.01" value="6" autocomplete="off" aria-label="Move through the debate">
+      </div>
+      <p class="debate-note">
+        <span>From a simulation I built. Not real government positions.</span>
+        <a href="https://agentgeneralassembly.com" target="_blank" rel="noopener">See the full hall ↗</a>
+      </p>
+    </section>
+
     <a class="scroll-hint" href="#about" aria-label="Scroll to about">Scroll</a>
   </section>
 
@@ -503,8 +532,9 @@
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 <script src="/assets/js/theme.js"></script>
+<script src="/assets/js/debate-data.js"></script>
+<script src="/assets/js/debate.js"></script>
 <script src="/assets/js/reveal.js"></script>
 <script src="/assets/js/sky.js"></script>
-<script type="module" src="/assets/js/neural.js"></script>
 </body>
 </html>
