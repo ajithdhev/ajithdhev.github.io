@@ -143,9 +143,10 @@ h1{
 
 /* ---- the debate beside it (debate.js) ---- */
 .debate{min-width:0;max-width:640px;display:flex;flex-direction:column;gap:20px}
-.debate-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.debate-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.debate .eyebrow{line-height:20px;margin-bottom:4px}
 .debate h2{font-size:16px;line-height:24px;letter-spacing:0;font-weight:560;
-  margin:0;padding:10px 0;text-wrap:balance}
+  margin:0;text-wrap:balance}
 .debate-play{
   flex:none;width:44px;height:44px;margin-right:-13px;display:grid;place-items:center;
   background:none;border:0;cursor:pointer;color:var(--text-dim);transition:color .15s ease;
@@ -194,7 +195,7 @@ h1{
 
 /* without JavaScript the result still reads as text; if only debate.js is
    missing, its controls stay hidden instead of sitting there dead */
-html:not(.js) :is(.hall canvas,.debate-play,.debate-controls){display:none}
+html:not(.js) :is(.hall canvas,.debate-play,.debate-controls,.card-hall){display:none}
 html:not(.js) .hall-count{position:static;text-align:left}
 .debate:not(.is-live) :is(.debate-play,.debate-controls){visibility:hidden}
 
@@ -300,6 +301,11 @@ html.js .reveal.in{opacity:1;transform:none}
 .cards{display:flex;flex-wrap:wrap;gap:18px}
 .cards .card{flex:1 1 300px;max-width:none;display:flex;flex-direction:column}
 .card-shot{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:10px;margin-bottom:16px}
+.card-hall{background:var(--bg);padding:24px 18px 20px}
+.card-hall .hall{container-type:inline-size}
+.card .hall-count{color:var(--text)}
+.card .hall-count b{font-size:1.5rem;font-size:max(1.4rem,8cqw)}
+.card .hall-count span{margin-top:4px;font-size:13px}
 .card-link{
   margin-top:14px;align-self:flex-start;font-family:var(--mono);font-size:13px;
   color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s ease;

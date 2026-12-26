@@ -49,7 +49,7 @@
 })();
 </script>
 
-<link rel="stylesheet" href="/assets/css/styles.css?v=2" />
+<link rel="stylesheet" href="/assets/css/styles.css?v=3" />
 
 <!-- Structured data: machine-readable identity for Google rich results and
      AI / agentic crawlers. Only verifiable facts from this page. -->
@@ -252,7 +252,10 @@
          the result still reads without JavaScript; debate.js plays the rest. -->
     <section class="debate reveal" aria-labelledby="debate-h">
       <div class="debate-top">
-        <h2 id="debate-h">193 AI agents debate who gets the next 1 million AI chips</h2>
+        <div>
+          <p class="eyebrow">What I've built</p>
+          <h2 id="debate-h">193 AI agents debate who gets the next 1 million AI chips</h2>
+        </div>
         <button class="debate-play" type="button" aria-label="Play">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
@@ -303,7 +306,14 @@
     <h2 id="work-h" class="reveal">Hands-on building</h2>
     <div class="cards">
       <article class="card reveal">
-        <img class="card-shot" src="assets/img/agent-general-assembly.jpg?v=4" alt="The Agent General Assembly site: a 3D hall with the stages of the talks, the plan on the table and how countries are likely to vote, beside a message board where the United States and China trade offers" width="960" height="720" loading="lazy" decoding="async">
+        <!-- The final vote, animated by debate.js. Without JavaScript, a still of the site. -->
+        <div class="card-shot card-hall">
+          <div class="hall">
+            <canvas role="img" aria-label="The final vote in the Agent General Assembly: of 193 seats, 129 voted yes, 61 voted no and 3 abstained"></canvas>
+            <p class="hall-count" aria-hidden="true"><b>129</b> <span>to 61</span></p>
+          </div>
+        </div>
+        <noscript><img class="card-shot" src="assets/img/agent-general-assembly.jpg?v=4" alt="The Agent General Assembly site: a 3D hall with the stages of the talks, the plan on the table and how countries are likely to vote, beside a message board where the United States and China trade offers" width="960" height="720" loading="lazy" decoding="async"></noscript>
         <h3>Agent General Assembly</h3>
         <p>Designed and built a simulation where 193 AI agents negotiate for governments,
            and judged them on outcomes, not activity, with guardrails, full decision
@@ -533,7 +543,7 @@
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 <script src="/assets/js/theme.js"></script>
 <script src="/assets/js/debate-data.js"></script>
-<script src="/assets/js/debate.js"></script>
+<script src="/assets/js/debate.js?v=2"></script>
 <script src="/assets/js/reveal.js"></script>
 <script src="/assets/js/sky.js"></script>
 </body>
