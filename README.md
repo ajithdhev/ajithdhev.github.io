@@ -11,8 +11,9 @@ custom domain `ajithdhev.com`.
   persisted in `localStorage`.
 - Hero replay of the [Agent General Assembly](https://agentgeneralassembly.com):
   193 AI agents debating who gets the next 1 million AI chips. Plain canvas, no
-  libraries. Reads as text without JavaScript, honours
-  `prefers-reduced-motion`, and only runs while it is playing and on screen.
+  libraries. Plays on a loop with a pause button, reads as text without
+  JavaScript, honours `prefers-reduced-motion`, and only runs while it is
+  playing and on screen.
 
 ## Structure
 ```

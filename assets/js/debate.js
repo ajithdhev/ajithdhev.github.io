@@ -1,6 +1,7 @@
 /* The debate at the top of the page. 193 AI agents, one seat each, replayed
-   from a recorded session (debate-data.js). It plays once when it comes into
-   view, ends on the vote, and can be paused, dragged or jumped by stage.
+   from a recorded session (debate-data.js). It plays on a loop while it is in
+   view, resting on the result each time, and can be paused, dragged or jumped
+   by stage.
    The project card further down plays just the vote, in the same hall.
    Plain canvas, no libraries. If this never runs, the page still shows the
    result as text. */
@@ -208,16 +209,18 @@
   var x = calm ? END : 0, playing = false, speed = 0, shown = calm ? -1 : beats[0].quote;
   var hot = -1, onScreen = false, started = calm, hotTimer = 0;
   var frame = 0, then = 0, sinceWords = 0;
+  var rest = 0, REST = 5, FADE = 0.4, hallEl = find(".hall");   // seconds on the result between rounds
   var hall = makeHall(canvas, function () { return { x: x, quote: shown, hot: hot }; }), draw = hall.draw;
 
   function play() {
     var b = beatAt(x);
     speed = (b.to - (shown === b.quote ? b.from : x)) / b.seconds;
-    shown = b.quote; playing = true; started = true; hot = -1;
+    shown = b.quote; playing = true; started = true; hot = -1; endRest();
     render(); wake();
   }
-  function pause() { playing = false; render(); }
-  function goTo(to) { x = clamp(to, 0, END); playing = false; started = true; hot = -1; shown = quoteAt(x); render(); draw(); }
+  function pause() { playing = false; endRest(); render(); }
+  function goTo(to) { x = clamp(to, 0, END); playing = false; started = true; hot = -1; shown = quoteAt(x); endRest(); render(); draw(); }
+  function endRest() { rest = 0; hallEl.style.opacity = ""; }
 
   // ---- words and controls ----
   function put(el, text) { if (el.textContent !== text) el.textContent = text; }
@@ -267,17 +270,24 @@
     frame = 0;
     var gap = Math.min(0.05, (now - (then || now)) / 1000); then = now;
     if (!playing || !onScreen) { then = 0; return; }
+    if (x >= END) { restOnResult(gap); wake(); return; }
     var b = beatAt(x);
     x += speed * gap;
     if (x >= b.to) {
       x = b.to;
-      if (x >= END) { x = END; playing = false; }
-      else { b = beatAt(x); shown = b.quote; speed = (b.to - b.from) / b.seconds; }
+      if (x < END) { b = beatAt(x); shown = b.quote; speed = (b.to - b.from) / b.seconds; }
     }
     draw();                           // the hall moves on every frame, the words and slider need less
     sinceWords += gap;
-    if (sinceWords > 0.05 || !playing || x === b.from) { sinceWords = 0; render(); }
+    if (sinceWords > 0.05 || x >= END || x === b.from) { sinceWords = 0; render(); }
     wake();
+  }
+  // Between rounds: stay on the result, fade the hall out, start again. It waits
+  // while someone is pointing at a seat to see how that country voted.
+  function restOnResult(gap) {
+    if (hot < 0) rest += gap;
+    if (rest > REST) hallEl.style.opacity = "0";
+    if (rest > REST + FADE) { x = 0; shown = beats[0].quote; play(); draw(); }
   }
   function wake() { if (playing && onScreen && !frame) frame = requestAnimationFrame(tick); }
 

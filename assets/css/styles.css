@@ -155,6 +155,7 @@ h1{
 .debate-play svg{width:18px;height:18px;fill:currentColor}
 
 .hall{position:relative}
+.debate .hall{transition:opacity .4s ease}      /* fades between rounds of the loop */
 .hall canvas{display:block;width:100%;aspect-ratio:1.86;touch-action:pan-y}
 .hall-count{position:absolute;left:0;right:0;bottom:0;text-align:center;pointer-events:none}
 .hall-count b,.hall-count span{display:block}
