@@ -1,14 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AD">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="AD.">
+  <!-- The AD. logo from the top bar, on the page's own background in light and dark -->
   <style>
-    .bg{fill:#0B0D11}.fg{fill:#E8EAED}.ac{stroke:#6EA8FF}
-    @media (prefers-color-scheme:light){.bg{fill:#ffffff}.fg{fill:#0B0D11}.ac{stroke:#2563eb}}
+    .bg{fill:#0B0D11}.ink{fill:#E8EAED}.dot{fill:#6EA8FF}
+    @media (prefers-color-scheme:light){.bg{fill:#ffffff}.ink{fill:#0B0D11}.dot{fill:#2563eb}}
   </style>
-  <rect class="bg" width="64" height="64" rx="14"/>
-  <g class="ac" stroke-width="2" fill="none" opacity=".55">
-    <line x1="16" y1="46" x2="32" y2="14"/><line x1="32" y1="14" x2="48" y2="46"/>
-    <line x1="22" y1="34" x2="42" y2="34"/>
+  <rect class="bg" width="32" height="32" rx="7"/>
+  <g transform="translate(1.6 1.6) scale(.9)">
+    <path class="ink" fill-rule="evenodd" d="M0 25 5 7h4l5 18h-3.7l-1.13-4.05H4.83L3.7 25zM5.62 17.71h2.75L7 12.76zM15.4 7h5.1c4.3 0 6.6 3.42 6.6 9s-2.3 9-6.6 9h-5.1zM19 10.3v11.4h1.2c2.2 0 3.3-1.96 3.3-5.7s-1.1-5.7-3.3-5.7z"/>
+    <circle class="dot" cx="29.5" cy="22.6" r="2.4"/>
   </g>
-  <circle class="fg" cx="16" cy="46" r="3.4"/><circle class="fg" cx="32" cy="14" r="3.4"/>
-  <circle class="fg" cx="48" cy="46" r="3.4"/><circle class="fg" cx="22" cy="34" r="3"/>
-  <circle class="fg" cx="42" cy="34" r="3"/>
 </svg>

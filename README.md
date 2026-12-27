@@ -20,7 +20,9 @@ custom domain `ajithdhev.com`.
 index.html            single page
 404.html              not-found page
 CNAME                 custom domain (ajithdhev.com)
-favicon.svg           theme-adaptive monogram
+favicon.svg           the AD. logo as a tab icon, light and dark
+favicon.ico           the same for browsers without SVG icons
+apple-touch-icon.png  the same for the iPhone home screen
 robots.txt sitemap.xml
 assets/css/styles.css
 assets/js/theme.js        theme switch

@@ -40,7 +40,7 @@ html[data-theme="light"]{
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 body{
@@ -73,6 +73,11 @@ strong{color:var(--text);font-weight:650}
   position:fixed;top:0;left:0;right:0;z-index:30;
   display:flex;align-items:center;justify-content:space-between;
   padding:18px var(--pad);
+}
+/* the page fades out behind the bar, so nothing runs into the logo or the switch */
+.topbar::before{
+  content:"";position:absolute;inset:0 0 -8px;z-index:-1;pointer-events:none;
+  background:linear-gradient(var(--bg) calc(100% - 14px),transparent);
 }
 .wordmark{
   font-family:var(--mono);font-weight:700;font-size:18px;letter-spacing:.04em;
